@@ -354,7 +354,7 @@ def bookmark(store, name, target, *, installed=False):
 
 def forget(store, key):
     if not store.execute("DELETE FROM games WHERE id=?", key):
-        raise Problem(tr("登録したゲームがありません。"))
+        raise Problem(tr("登録 ID {0} のゲームがありません。games list で確認してください。", key))
 
 
 def steam_command(store, client=None):
@@ -407,4 +407,4 @@ def run_saved(store, key):
         game = next(_titles(steam_clients(store), [], target=target), None)
         if rows or game:
             return launch(store, "steam", target, client=game["client"] if game else None)
-    raise Problem(tr("指定されたゲームがありません。"))
+    raise Problem(tr("ゲーム ID {0} が見つかりません。games list で確認してください。", key))

@@ -19,10 +19,10 @@ from .jobs import TOOLS
 def _commands(parser):
     actions = parser.add_subparsers(dest="action", required=True)
 
-    def make(action, help_text, key=False):
+    def make(action, help_text, key=False, key_help=None):
         cmd = actions.add_parser(action, help=help_text, description=help_text)
         if key:
-            cmd.add_argument("key", help=tr("名前または ID"))
+            cmd.add_argument("key", help=tr(key_help or "名前または ID"))
         return cmd
     return make
 
@@ -235,12 +235,12 @@ def _games(commands):
     target.add_argument("target", nargs="?", help=tr("Xbox または Microsoft Store の商品ページ"))
     target.add_argument("--installed", metavar="NAME", help=tr("Windows に導入済みのゲームをスタートメニューの名前で指定"))
     game("xbox-cloud", tr("指定した Xbox Cloud Gaming のゲームページを開く")).add_argument("target")
-    shortcut = game("add", tr("ゲームを登録"), True)
+    shortcut = game("add", tr("ゲームを登録"), True, "ゲームの表示名")
     target = shortcut.add_mutually_exclusive_group(required=True)
     target.add_argument("target", nargs="?", help=tr("Steam App ID、Steam・Xbox・Microsoft Store の商品 URL、またはクラウド用 URL"))
     target.add_argument("--installed", action="store_true", help=tr("Windows のスタートメニューにある名前で登録"))
-    game("remove", tr("ゲームの登録だけを解除"), True)
-    game("run", tr("ゲームの起動を依頼"), True)
+    game("remove", tr("ゲームの登録だけを解除"), True, "登録 ID（games list で確認）")
+    game("run", tr("ゲームの起動を依頼"), True, "ゲーム ID（games list で確認）")
     machine = _commands(commands.add_parser("pc", help=tr("任意の Windows 仮想 PC（QEMU/KVM）")))
     machine("status", tr("仮想 PC の状態と不足しているもの"))
     machine("powerdown", tr("仮想 PC の電源ボタンを押す"))

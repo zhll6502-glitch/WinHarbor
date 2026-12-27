@@ -62,6 +62,16 @@ class Games(Case):
         with self.assertRaises(Problem):
             games.run_saved(self.store, saved["id"])
 
+    def test_saved_game_lookup_reports_ids_and_keeps_unknown_registration(self):
+        saved = games.bookmark(self.store, "Demo", "123")
+        with self.assertRaisesRegex(Problem, r"登録 ID missing のゲームがありません。games list"):
+            games.forget(self.store, "missing")
+        self.assertEqual(saved["id"], self.store.query("SELECT id FROM games")[0]["id"])
+        with self.assertRaisesRegex(Problem, r"ゲーム ID missing が見つかりません。games list"):
+            games.run_saved(self.store, "missing")
+        games.forget(self.store, saved["id"])
+        self.assertEqual([], self.store.query("SELECT id FROM games"))
+
     def test_host_launch_has_clean_home_environment_and_argv(self):
         with patch("subprocess.Popen") as popen:
             popen.return_value.wait.return_value = 0

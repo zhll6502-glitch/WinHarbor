@@ -2688,6 +2688,21 @@ msgstr "Wait for all processes in this environment to exit"
 msgid "名前または ID"
 msgstr "Name or ID"
 
+msgid "ゲームの表示名"
+msgstr "Display name for the game"
+
+msgid "登録 ID（games list で確認）"
+msgstr "Registration ID (see games list)"
+
+msgid "ゲーム ID（games list で確認）"
+msgstr "Game ID (see games list)"
+
+msgid "登録 ID {0} のゲームがありません。games list で確認してください。"
+msgstr "No game registration has ID {0}. Check games list."
+
+msgid "ゲーム ID {0} が見つかりません。games list で確認してください。"
+msgstr "Game ID {0} was not found. Check games list."
+
 msgid "名前やフォルダーで絞り込む"
 msgstr "Filter by name or folder"
 
